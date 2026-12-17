@@ -14,13 +14,11 @@ const copy = lang === 'en' ? {
   description: 'Find ShopVirge’s partners and get in touch about becoming a partner.',
   action: 'Become a partner',
   formIntro: 'Do you work with online stores and see a way to collaborate? Tell us a little about your company. We’ll get in touch to discuss what we could do together.',
-  required: 'All fields are required unless marked optional.',
 } : {
   title: 'Onze partners',
   description: 'Bekijk de partners van ShopVirge en neem contact op als je zelf partner wilt worden.',
   action: 'Word partner',
   formIntro: 'Werk je met webshops en zie je kansen om samen te werken? Vertel ons kort wat je bedrijf doet. We nemen contact met je op om de mogelijkheden te bespreken.',
-  required: 'Alle velden zijn verplicht, tenzij er ‘optioneel’ bij staat.',
 };
 ---
 
@@ -45,7 +43,6 @@ const copy = lang === 'en' ? {
         <p class="max-w-md text-lg text-text-light">{copy.formIntro}</p>
       </div>
       <div class="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
-        <p class="mb-5 text-sm text-text-light">{copy.required}</p>
         <PartnerForm lang={lang} />
       </div>
     </div>
