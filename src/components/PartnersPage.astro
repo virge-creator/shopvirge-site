@@ -11,27 +11,24 @@ interface Props {
 const { lang } = Astro.props;
 const copy = lang === 'en' ? {
   title: 'Our partners',
-  intro: 'Meet the companies we’re starting to work with in IT, hosting and e-commerce.',
+  description: 'Find ShopVirge’s partners and get in touch about becoming a partner.',
   action: 'Become a partner',
   formIntro: 'Do you work with online stores and see a way to collaborate? Tell us a little about your company. We’ll get in touch to discuss what we could do together.',
   required: 'All fields are required unless marked optional.',
 } : {
   title: 'Onze partners',
-  intro: 'Maak kennis met de bedrijven waarmee we gaan samenwerken op het vlak van IT, hosting en e-commerce.',
+  description: 'Bekijk de partners van ShopVirge en neem contact op als je zelf partner wilt worden.',
   action: 'Word partner',
   formIntro: 'Werk je met webshops en zie je kansen om samen te werken? Vertel ons kort wat je bedrijf doet. We nemen contact met je op om de mogelijkheden te bespreken.',
   required: 'Alle velden zijn verplicht, tenzij er ‘optioneel’ bij staat.',
 };
 ---
 
-<Layout title={copy.title} description={copy.intro} lang={lang}>
+<Layout title={copy.title} description={copy.description} lang={lang}>
   <section id="partner-directory" aria-labelledby="partner-page-title" class="py-12 md:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 md:mb-12">
-        <div>
-          <h1 id="partner-page-title" class="mb-4 text-4xl font-extrabold text-text-heading md:text-5xl">{copy.title}</h1>
-          <p class="max-w-prose text-lg text-text-light">{copy.intro}</p>
-        </div>
+      <div class="mb-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 md:mb-12">
+        <h1 id="partner-page-title" class="text-4xl font-extrabold text-text-heading md:text-5xl">{copy.title}</h1>
         <a href="#partner-application" class="btn-primary gap-2">
           {copy.action}
           <Icon name="arrow-down" size={18} />

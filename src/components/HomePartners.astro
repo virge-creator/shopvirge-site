@@ -13,17 +13,10 @@ const isEn = lang === 'en';
 
 <section id="partners" aria-labelledby="partners-title" class="py-16 md:py-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-10">
-      <div>
-        <h2 id="partners-title" class="mb-3 text-3xl font-bold text-text-heading md:text-4xl">
-          {isEn ? 'Our partners' : 'Onze partners'}
-        </h2>
-        <p class="max-w-prose text-lg text-text-light">
-          {isEn
-            ? 'Meet the companies we’re starting to work with in IT, hosting and e-commerce.'
-            : 'Maak kennis met de bedrijven waarmee we gaan samenwerken op het vlak van IT, hosting en e-commerce.'}
-        </p>
-      </div>
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 md:mb-10">
+      <h2 id="partners-title" class="text-3xl font-bold text-text-heading md:text-4xl">
+        {isEn ? 'Our partners' : 'Onze partners'}
+      </h2>
       <a href={`${base}${lang}/partners/`} class="btn-secondary gap-2">
         {isEn ? 'Meet our partners' : 'Ontmoet onze partners'}
         <Icon name="arrow-right" size={18} />
