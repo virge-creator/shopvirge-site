@@ -1,0 +1,129 @@
+---
+interface Props {
+  lang: 'nl' | 'en';
+}
+
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const copy = lang === 'en' ? {
+  company: 'Company name',
+  companyDescription: 'What does your company do?',
+  email: 'Business email',
+  phone: 'Mobile number',
+  phoneFormat: 'Enter 7 to 15 digits, optionally starting with a + and country code.',
+  website: 'Company website (optional)',
+  idea: 'How would you like to work together? (optional)',
+  subject: 'New partnership enquiry – ShopVirge',
+  submit: 'Send partnership enquiry',
+  sending: 'Sending your enquiry…',
+  success: 'Thanks for your enquiry. We’ll be in touch to discuss the possibilities.',
+  error: 'We couldn’t send your enquiry. Your details are still here; please try again.',
+  privacy: 'We use your details to respond to your enquiry.',
+  privacyLink: 'Privacy policy',
+} : {
+  company: 'Bedrijfsnaam',
+  companyDescription: 'Wat doet je bedrijf?',
+  email: 'Zakelijk e-mailadres',
+  phone: 'Gsm-nummer',
+  phoneFormat: 'Vul 7 tot 15 cijfers in, eventueel beginnend met een + en landcode.',
+  website: 'Bedrijfswebsite (optioneel)',
+  idea: 'Hoe zou je willen samenwerken? (optioneel)',
+  subject: 'Nieuwe partneraanvraag – ShopVirge',
+  submit: 'Verstuur je partneraanvraag',
+  sending: 'Je aanvraag wordt verstuurd…',
+  success: 'Bedankt voor je aanvraag. We nemen contact met je op om de mogelijkheden te bespreken.',
+  error: 'We konden je aanvraag niet versturen. Je ingevoerde gegevens staan er nog. Probeer het opnieuw.',
+  privacy: 'We gebruiken je gegevens om te reageren op je aanvraag.',
+  privacyLink: 'Privacyverklaring',
+};
+
+const labelClass = 'mb-1.5 block text-sm font-semibold text-text-heading';
+const inputClass = 'w-full rounded-lg border border-slate-400 bg-white px-3 py-2.5 text-text placeholder:text-text-light focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand';
+---
+
+<form
+  id="partner-form"
+  action="https://formspree.io/f/mkokrkdl"
+  method="post"
+  data-sending={copy.sending}
+  data-success={copy.success}
+  data-error={copy.error}
+>
+  <fieldset class="min-w-0 space-y-4">
+    <input type="hidden" name="_subject" value={copy.subject} />
+    <input type="hidden" name="type" value="partnership" />
+    <input type="hidden" name="language" value={lang} />
+
+    <div>
+      <label class={labelClass} for="partner-company">{copy.company}</label>
+      <input class={inputClass} id="partner-company" name="company" autocomplete="organization" required maxlength="200" />
+    </div>
+    <div>
+      <label class={labelClass} for="partner-description">{copy.companyDescription}</label>
+      <textarea class={inputClass} id="partner-description" name="company_description" rows="2" required maxlength="2000"></textarea>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class={labelClass} for="partner-email">{copy.email}</label>
+        <input class={inputClass} id="partner-email" type="email" name="email" autocomplete="email" required maxlength="254" />
+      </div>
+      <div>
+        <label class={labelClass} for="partner-phone">{copy.phone}</label>
+        <input class={inputClass} id="partner-phone" type="tel" name="phone" autocomplete="tel" required maxlength="40"
+          pattern={String.raw`\+?(?:[\s.\(\)\-]*[0-9]){7,15}[\s.\(\)\-]*`} title={copy.phoneFormat}
+          placeholder={lang === 'en' ? '+44 7700 900123' : '+31 6 12345678'} />
+      </div>
+    </div>
+    <div>
+      <label class={labelClass} for="partner-website">{copy.website}</label>
+      <input class={inputClass} id="partner-website" type="url" name="website" autocomplete="url" placeholder="https://" maxlength="500" />
+    </div>
+    <div>
+      <label class={labelClass} for="partner-idea">{copy.idea}</label>
+      <textarea class={inputClass} id="partner-idea" name="partnership_idea" rows="2" maxlength="2000"></textarea>
+    </div>
+
+    <p class="text-sm text-text-light">
+      {copy.privacy}
+      <a class="text-brand-dark underline underline-offset-2" href={`${base}${lang}/privacy/`}>{copy.privacyLink}</a>
+    </p>
+    <button class="btn-primary disabled:cursor-wait disabled:opacity-70" type="submit">{copy.submit}</button>
+  </fieldset>
+  <p role="status" class="rounded-lg text-sm font-medium not-empty:mt-4 not-empty:p-3 data-[state=success]:bg-emerald-50 data-[state=success]:text-emerald-900 data-[state=error]:bg-red-50 data-[state=error]:text-red-900"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#partner-form');
+  const fields = form?.querySelector('fieldset');
+  const status = form?.querySelector<HTMLElement>('[role="status"]');
+
+  if (form && fields && status) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (fields.disabled) return;
+
+      const body = new FormData(form);
+      fields.disabled = true;
+      status.dataset.state = 'sending';
+      status.textContent = form.dataset.sending ?? '';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body,
+        });
+        if (!response.ok) throw new Error('Partnership enquiry rejected');
+
+        form.reset();
+        status.dataset.state = 'success';
+        status.textContent = form.dataset.success ?? '';
+      } catch {
+        status.dataset.state = 'error';
+        status.textContent = form.dataset.error ?? '';
+      } finally {
+        fields.disabled = false;
+      }
+    });
+  }
+</script>

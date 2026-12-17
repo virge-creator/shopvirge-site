@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import { partners } from '../data/partners';
+
+interface Props {
+  lang: 'nl' | 'en';
+  showDescriptions?: boolean;
+}
+
+const { lang, showDescriptions = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<ul role="list" class="grid gap-x-8 sm:grid-cols-3">
+  {partners.map(({ name, website, logo, description }) => (
+    <li class:list={['border-t border-slate-200', showDescriptions && 'pb-6 sm:pb-0']}>
+      <a
+        href={website}
+        class="group flex items-center gap-4 py-4 font-semibold text-text-heading hover:text-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:flex-col sm:items-start"
+      >
+        <span class:list={[
+          'flex h-16 w-28 max-w-full shrink-0 items-center justify-center rounded-lg px-2 sm:h-20 sm:w-48 sm:px-4',
+          logo.darkBackground ? 'bg-surface-dark' : 'bg-white',
+        ]}>
+          <img
+            src={`${base}images/partners/${logo.file}`}
+            width={logo.width}
+            height={logo.height}
+            alt=""
+            class="h-auto max-h-full w-auto max-w-full object-contain sm:max-h-14"
+          />
+        </span>
+        <span class="inline-flex min-w-0 items-center gap-2">
+          <span class="break-words group-hover:underline underline-offset-4">{name}</span>
+          <Icon name="arrow-up-right" size={16} class="shrink-0 text-brand-dark" />
+        </span>
+      </a>
+      {showDescriptions && <p class="max-w-prose text-text-light">{description[lang]}</p>}
+    </li>
+  ))}
+</ul>
