@@ -6,13 +6,14 @@ interface Props {
 const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const copy = lang === 'en' ? {
+  required: 'Required field',
   company: 'Company name',
   companyDescription: 'What does your company do?',
   email: 'Business email',
   phone: 'Mobile number',
   phoneFormat: 'Enter 7 to 15 digits, optionally starting with a + and country code.',
-  website: 'Company website (optional)',
-  idea: 'How would you like to work together? (optional)',
+  website: 'Company website',
+  idea: 'How would you like to work together?',
   subject: 'New partnership enquiry – ShopVirge',
   submit: 'Send partnership enquiry',
   sending: 'Sending your enquiry…',
@@ -21,13 +22,14 @@ const copy = lang === 'en' ? {
   privacy: 'We use your details to respond to your enquiry.',
   privacyLink: 'Privacy policy',
 } : {
+  required: 'Verplicht veld',
   company: 'Bedrijfsnaam',
   companyDescription: 'Wat doet je bedrijf?',
   email: 'Zakelijk e-mailadres',
   phone: 'Gsm-nummer',
   phoneFormat: 'Vul 7 tot 15 cijfers in, eventueel beginnend met een + en landcode.',
-  website: 'Bedrijfswebsite (optioneel)',
-  idea: 'Hoe zou je willen samenwerken? (optioneel)',
+  website: 'Bedrijfswebsite',
+  idea: 'Hoe zou je willen samenwerken?',
   subject: 'Nieuwe partneraanvraag – ShopVirge',
   submit: 'Verstuur je partneraanvraag',
   sending: 'Je aanvraag wordt verstuurd…',
@@ -49,27 +51,28 @@ const inputClass = 'w-full rounded-lg border border-slate-400 bg-white px-3 py-2
   data-success={copy.success}
   data-error={copy.error}
 >
+  <p class="mb-5 text-sm text-text-light">* {copy.required}</p>
   <fieldset class="min-w-0 space-y-4">
     <input type="hidden" name="_subject" value={copy.subject} />
     <input type="hidden" name="type" value="partnership" />
     <input type="hidden" name="language" value={lang} />
 
     <div>
-      <label class={labelClass} for="partner-company">{copy.company}</label>
+      <label class={labelClass} for="partner-company">{copy.company} <span aria-hidden="true">*</span></label>
       <input class={inputClass} id="partner-company" name="company" autocomplete="organization" required maxlength="200" />
     </div>
     <div>
-      <label class={labelClass} for="partner-description">{copy.companyDescription}</label>
+      <label class={labelClass} for="partner-description">{copy.companyDescription} <span aria-hidden="true">*</span></label>
       <textarea class={inputClass} id="partner-description" name="company_description" rows="2" required maxlength="2000"></textarea>
     </div>
     <div class="grid gap-4 sm:grid-cols-2">
       <div>
-        <label class={labelClass} for="partner-email">{copy.email}</label>
+        <label class={labelClass} for="partner-email">{copy.email} <span aria-hidden="true">*</span></label>
         <input class={inputClass} id="partner-email" type="email" name="email" autocomplete="email" required maxlength="254" />
       </div>
       <div>
         <label class={labelClass} for="partner-phone">{copy.phone}</label>
-        <input class={inputClass} id="partner-phone" type="tel" name="phone" autocomplete="tel" required maxlength="40"
+        <input class={inputClass} id="partner-phone" type="tel" name="phone" autocomplete="tel" maxlength="40"
           pattern={String.raw`\+?(?:[\s.\(\)\-]*[0-9]){7,15}[\s.\(\)\-]*`} title={copy.phoneFormat}
           placeholder={lang === 'en' ? '+44 7700 900123' : '+31 6 12345678'} />
       </div>
